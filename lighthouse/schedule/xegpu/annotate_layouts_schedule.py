@@ -577,26 +577,26 @@ def annotate_layouts_schedule(
     """
 
     with schedule_boilerplate() as (schedule, named_seq):
-        gpu_func_ops = lh_transform.match_op(named_seq.bodyTarget, "gpu.func")
-        with lh_transform.foreach(gpu_func_ops) as gpu_func_op:
-            analyze_and_annotate_gpu_func(
-                gpu_func_op,
-                sg_tile=sg_tile,
-                nb_prefetch=nb_prefetch,
-                prefetch_tile=prefetch_tile,
-                q_load_tile=q_load_tile,
-                v_load_tile=v_load_tile,
-                wg_tile=wg_tile,
-                k_tile=k_tile,
-                load_tile_a=load_tile_a,
-                load_tile_b=load_tile_b,
-                prefetch_tile_a=prefetch_tile_a,
-                prefetch_tile_b=prefetch_tile_b,
-                prefetch_a_nb=prefetch_a_nb,
-                prefetch_b_nb=prefetch_b_nb,
-                device=device,
-            )
-            transform.yield_()
+        # gpu_func_ops = lh_transform.match_op(named_seq.bodyTarget, "gpu.func")
+        # with lh_transform.foreach(gpu_func_ops) as gpu_func_op:
+        #     analyze_and_annotate_gpu_func(
+        #         gpu_func_op,
+        #         sg_tile=sg_tile,
+        #         nb_prefetch=nb_prefetch,
+        #         prefetch_tile=prefetch_tile,
+        #         q_load_tile=q_load_tile,
+        #         v_load_tile=v_load_tile,
+        #         wg_tile=wg_tile,
+        #         k_tile=k_tile,
+        #         load_tile_a=load_tile_a,
+        #         load_tile_b=load_tile_b,
+        #         prefetch_tile_a=prefetch_tile_a,
+        #         prefetch_tile_b=prefetch_tile_b,
+        #         prefetch_a_nb=prefetch_a_nb,
+        #         prefetch_b_nb=prefetch_b_nb,
+        #         device=device,
+        #     )
+        #     transform.yield_()
         transform.yield_()
 
     return schedule
