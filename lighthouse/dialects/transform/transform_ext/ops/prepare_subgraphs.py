@@ -118,6 +118,8 @@ def _prepare(block, kinds, rewriter):
     claimed = {op.operation for op in block.operations if sa.is_tagged(op)}
     for kind in kinds:
         for op in list(block.operations):
+            if op.operation in claimed:
+                continue
             block_ops = [value.operation for value in block.operations]
             for members, anchor in sa.SUBGRAPH_MATCHERS[kind](
                 op.operation, block_ops, claimed.__contains__
