@@ -50,7 +50,8 @@ _DATA_MOVEMENT_OPS = (
 
 
 def subgraph_id(op: ir.Operation | ir.OpView) -> int | None:
-    attrs = opview(op).operation.attributes
+    # Avoid opview(): building an OpView is expensive and this runs per op.
+    attrs = op.operation.attributes
     if SUBGRAPH_ID_ATTR_NAME not in attrs:
         return None
     return ir.IntegerAttr(attrs[SUBGRAPH_ID_ATTR_NAME]).value
